@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+/* ---------- Design tokens ---------- */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Playfair Display', ui-serif, Georgia, serif;
+
+    --color-base: #0B0B0B;      /* মূল কালো ব্যাকগ্রাউন্ড */
+    --color-surface: #141414;   /* কার্ডের ব্যাকগ্রাউন্ড */
+    --color-fg: #F3EFE8;        /* মূল লেখা (হালকা শ্যাম্পেন-সাদা) */
+    --color-muted: #A8A39A;     /* দ্বিতীয় স্তরের লেখা */
+    --color-gold: #C9A55C;      /* গোল্ড (বর্ডার, বাটন) */
+    --color-gold-light: #E6CF9A;/* হালকা গোল্ড (লেখা, লিংক) */
+
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --shadow-glow: 0 0 40px rgba(201, 165, 92, 0.18);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+
+    body {
+        @apply bg-base text-fg font-sans antialiased;
+        background-image:
+            radial-gradient(60rem 30rem at 85% -5%, rgba(201, 165, 92, 0.10), transparent 60%),
+            radial-gradient(50rem 30rem at -10% 40%, rgba(201, 165, 92, 0.05), transparent 60%);
+        background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-heading;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+    }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    }
+
+    /* বাটন */
+    .btn-primary,
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light;
+    }
+
+    .btn-primary {
+        @apply text-base hover:brightness-110;
+        background-image: linear-gradient(90deg, #E6CF9A, #C9A55C);
+    }
+
+    .btn-outline {
+        @apply border border-gold text-fg hover:bg-gold/10;
+    }
+
+    /* কার্ড */
+    .card-soft {
+        @apply rounded-2xl border border-gold/20 bg-surface/80 shadow-soft transition duration-200 hover:border-gold/50;
+    }
+
+    /* ব্যাজ */
+    .badge {
+        @apply inline-block rounded-full border border-gold/25 bg-gold/10 px-3 py-1 text-xs font-medium text-gold-light;
+    }
+
+    /* সেকশন শিরোনাম: লেখার পরে গোল্ড লাইন */
+    .section-title {
+        @apply flex items-center gap-4 font-heading text-3xl font-semibold sm:text-4xl;
+    }
+
+    .section-title::after {
+        content: '';
+        @apply h-px w-16 bg-gold;
+    }
+
+    /* গোল্ড গ্র্যাডিয়েন্ট লেখা */
+    .text-gold-gradient {
+        background-image: linear-gradient(90deg, #F1DDA8, #C9A55C 60%, #9C7A35);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* ষড়ভুজ আকৃতি (pointy-top) */
+    .hex {
+        clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    /* ডটেড প্যাটার্ন */
+    .dots {
+        background-image: radial-gradient(circle, rgba(201, 165, 92, 0.7) 1.5px, transparent 1.5px);
+        background-size: 14px 14px;
+    }
+
+    /* নেভবার লিংক + সক্রিয় আন্ডারলাইন */
+    .nav-link {
+        @apply relative inline-block py-1 text-sm font-medium text-fg/75 transition hover:text-gold-light;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-200;
+    }
+
+    .nav-link.is-active {
+        @apply text-fg;
+    }
+
+    .nav-link.is-active::after {
+        @apply scale-x-100;
+    }
+
+    /* গোল আইকন বাটন (সোশ্যাল, back-to-top) */
+    .icon-circle {
+        @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 text-gold-light transition hover:border-gold hover:bg-gold/10;
+    }
+}

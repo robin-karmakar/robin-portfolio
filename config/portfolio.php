@@ -31,20 +31,25 @@ return [
 
     /*
      | Files inside the /public folder.
+     | The Download CV button only appears when the CV file exists.
      */
     'cv_file' => 'cv/Robin-Karmakar-CV.pdf',
     'profile_photo' => 'images/profile.jpg',
+
     /*
      | About Me section.
      */
     'about' => [
-        'heading' => 'Turning Ideas Into Powerful Solutions.', // এখন আর দেখানো হয় না, রেখে দিলাম
+        // Currently not displayed in the layout. Kept for possible future use.
+        'heading' => 'Turning Ideas Into Powerful Solutions.',
 
         'paragraphs' => [
             "I'm Robin Karmakar, a Full Stack Developer who builds mobile apps with Flutter and web applications with Laravel. I enjoy turning real-world needs into clean, usable software.",
             'I learn by building complete projects, from the interface and the database to the logic that connects them. My focus is on writing clear, maintainable code and creating products that are simple to use.',
         ],
 
+        // Small summary cards shown in the About section.
+        // Set 'status' to null for finished projects.
         'projects' => [
             [
                 'name' => 'Dokandar',
@@ -66,6 +71,7 @@ return [
             ],
         ],
 
+        // The three focus areas shown next to the About text.
         'focus' => [
             ['label' => 'Mobile Application Development', 'icon' => 'phone', 'description' => 'Building mobile apps with Flutter and Dart.'],
             ['label' => 'Backend Development', 'icon' => 'server', 'description' => 'Building web applications with Laravel and PHP.'],
@@ -81,5 +87,83 @@ return [
         ['title' => 'Backend Development', 'icon' => 'server', 'items' => ['Laravel', 'PHP']],
         ['title' => 'Frontend Development', 'icon' => 'code', 'items' => ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS']],
         ['title' => 'Database & Tools', 'icon' => 'database', 'items' => ['MySQL', 'Firebase', 'Git', 'GitHub']],
+    ],
+
+    /*
+     | Featured projects.
+     | - github / demo / download: leave as null to hide that button.
+     | - slug: also used to find the screenshot at
+     |   public/images/projects/{slug}.webp (or .jpg / .jpeg / .png)
+     | - status: shows a badge on the card. Use null for finished projects.
+     | - frame: 'phone' (portrait phone mockup) or 'browser' (landscape browser frame).
+     | - accent: color of the soft glow behind the preview image.
+     */
+    'projects' => [
+        [
+            'slug' => 'dokandar',
+            'name' => 'Dokandar',
+            'category' => 'Mobile App',
+            'type' => 'Shop Management & POS Application',
+            'description' => 'A mobile shop management and POS application for small businesses.',
+            'status' => null,
+            'icon' => 'phone',
+            'frame' => 'phone',
+            'accent' => 'rgba(201,165,92,0.18)', // soft gold glow
+            'features' => [
+                'Sales management',
+                'Inventory management',
+                'Expense tracking',
+                'Digital receipts',
+                'Offline-first functionality',
+            ],
+            'tech' => ['Flutter', 'Dart', 'Firebase'],
+            'github' => 'https://github.com/robin-karmakar/dokandar',
+            'demo' => null,
+            'download' => null,
+        ],
+        [
+            'slug' => 'musico',
+            'name' => 'MUSICO',
+            'category' => 'Mobile App',
+            'type' => 'Online & Local Music Player',
+            'description' => 'A Flutter-based music player supporting online streaming and local device music playback.',
+            'status' => null,
+            'icon' => 'music',
+            'frame' => 'phone',
+            'accent' => 'rgba(124,58,237,0.22)', // soft purple glow
+            'features' => [
+                'Online music streaming',
+                'Local music playback',
+                'Playlists and favorites',
+                'Background playback',
+                'Notification controls',
+            ],
+            'tech' => ['Flutter', 'Dart'],
+            'github' => 'https://github.com/robin-karmakar/musico',
+            'demo' => null,
+            'download' => null, // put a real APK link here to show a Download button
+        ],
+        [
+            'slug' => 'venora',
+            'name' => 'VÉNORA',
+            'category' => 'Web App',
+            'type' => 'Fashion E-commerce Website',
+            'description' => 'A single-vendor fashion e-commerce platform with a premium shopping experience and an administrative management system.',
+            'status' => 'Under Development',
+            'icon' => 'bag',
+            'frame' => 'browser',
+            'accent' => 'rgba(201,165,92,0.14)', // soft gold glow
+            'features' => [
+                'Product browsing',
+                'Shopping cart',
+                'Dynamic pricing',
+                'Discount management',
+                'Admin panel',
+            ],
+            'tech' => ['Laravel', 'PHP', 'MySQL', 'Blade', 'Tailwind CSS'],
+            'github' => 'https://github.com/robin-karmakar/venora',
+            'demo' => null, // keep null until a real live site exists
+            'download' => null,
+        ],
     ],
 ];

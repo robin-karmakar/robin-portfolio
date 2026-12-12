@@ -1,4 +1,4 @@
-// ---------- মোবাইল মেনু ----------
+// ---------- Mobile menu ----------
 const toggle = document.getElementById("menu-toggle");
 const menu = document.getElementById("mobile-menu");
 const iconOpen = document.getElementById("icon-open");
@@ -12,24 +12,35 @@ if (toggle && menu) {
         toggle.setAttribute("aria-expanded", String(open));
     }
 
+    // Open or close when the hamburger button is clicked
     toggle.addEventListener("click", () => {
         setOpen(menu.classList.contains("hidden"));
     });
 
+    // Close the menu after any menu link is clicked
     menu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => setOpen(false));
     });
 
+    // Close the menu when Escape is pressed
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") setOpen(false);
     });
 
+    // Close the menu when clicking outside of it
+    document.addEventListener("click", (e) => {
+        if (menu.classList.contains("hidden")) return;
+        if (menu.contains(e.target) || toggle.contains(e.target)) return;
+        setOpen(false);
+    });
+
+    // Close the menu when the screen becomes desktop-sized
     window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
         if (e.matches) setOpen(false);
     });
 }
 
-// ---------- Scroll-spy: সক্রিয় লিংক হাইলাইট ----------
+// ---------- Scroll-spy: highlight the active nav link ----------
 const navLinks = document.querySelectorAll("[data-nav-link]");
 const sections = [...navLinks]
     .map((link) => document.querySelector(link.getAttribute("href")))

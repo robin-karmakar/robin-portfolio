@@ -1,13 +1,15 @@
 @php
-    $social = array_filter(config('portfolio.social'));
-    $photo = config('portfolio.profile_photo');
-    $hasPhoto = file_exists(public_path($photo));
-    $availability = config('portfolio.availability');
+$social = array_filter(config('portfolio.social'));
+$photo = config('portfolio.profile_photo');
+$hasPhoto = file_exists(public_path($photo));
+$availability = config('portfolio.availability');
 
-    // "Robin Karmakar" → "Robin" ও "Karmakar"
-    $nameParts = explode(' ', config('portfolio.name'), 2);
-    $firstName = $nameParts[0];
-    $lastName = $nameParts[1] ?? '';
+// "Robin Karmakar" → "Robin" ও "Karmakar"
+$nameParts = explode(' ', config('portfolio.name'), 2);
+$firstName = $nameParts[0];
+$lastName = $nameParts[1] ?? '';
+$cvFile = config('portfolio.cv_file');
+$hasCv = file_exists(public_path($cvFile));    
 @endphp
 
 <section id="home" class="relative overflow-hidden">
@@ -80,13 +82,21 @@
                 {{ config('portfolio.intro') }}
             </p>
 
-            <div class="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
+            <div class="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center lg:justify-start">
                 <a href="#projects" class="btn-primary">
                     Explore My Work <x-icon name="arrow-right" class="h-4 w-4" />
                 </a>
                 <a href="#contact" class="btn-outline">
                     <x-icon name="mail" class="h-4 w-4" /> Contact Me
                 </a>
+
+                {{-- Shown only when the CV file exists in /public --}}
+                @if ($hasCv)
+                    <a href="{{ asset($cvFile) }}" target="_blank" rel="noopener noreferrer"
+                       class="btn-outline col-span-2 border-gold-light! text-gold-light">
+                        <x-icon name="download" class="h-4 w-4" /> Download CV
+                    </a>
+                @endif
             </div>
 
             {{-- সোশ্যাল আইকন: শুধু আসল URL থাকলে --}}
@@ -103,6 +113,10 @@
                     @isset($social['email'])
                         <li><a href="mailto:{{ $social['email'] }}" aria-label="Send an email" class="icon-circle"><x-icon
                                     name="mail" /></a></li>
+                    @endisset
+                    @isset($social['phone'])
+                        <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $social['phone']) }}" aria-label="Call {{ $social['phone'] }}"
+                                class="icon-circle"><x-icon name="phone-call" /></a></li>
                     @endisset
                 </ul>
             @endif

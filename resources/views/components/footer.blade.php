@@ -1,5 +1,5 @@
 @php
-    $social = array_filter(config('portfolio.social'));
+$social = array_filter(config('portfolio.social'));
 @endphp
 
 <footer class="border-t border-gold/15 bg-base">
@@ -32,6 +32,10 @@
             @isset($social['email'])
                 <a href="mailto:{{ $social['email'] }}" aria-label="Send an email" class="icon-circle"><x-icon
                         name="mail" /></a>
+            @endisset
+            @isset($social['phone'])
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $social['phone']) }}" aria-label="Call {{ $social['phone'] }}"
+                    class="icon-circle"><x-icon name="phone-call" /></a>
             @endisset
             <a href="#home" aria-label="Back to top" class="icon-circle"><x-icon name="arrow-up" /></a>
         </div>

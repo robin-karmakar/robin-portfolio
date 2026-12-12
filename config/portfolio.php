@@ -5,7 +5,7 @@ return [
     'name' => 'Robin Karmakar',
     'initials' => 'RK',
     'title' => 'Full Stack Developer',
-    'specialization' => 'Flutter & Laravel',
+    'specialization' => 'Flutter and Laravel',
 
     'intro' => 'Full Stack Developer building modern web and mobile applications with Flutter and Laravel. Passionate about clean code, better user experience and continuous learning.',
 
@@ -24,16 +24,17 @@ return [
      | Example: 'github' => 'https://github.com/your-username',
      */
     'social' => [
-        'github' => null,
-        'linkedin' => null,
-        'email' => null, // example: 'you@example.com'
+        'github' => 'https://github.com/robin-karmakar',
+        'linkedin' => 'https://www.linkedin.com/in/robin-karmakar01',
+        'email' => 'robinkarmakar0011@gmail.com',
+        'phone' => '01626013382',
     ],
 
     /*
      | Files inside the /public folder.
      | The Download CV button only appears when the CV file exists.
      */
-    'cv_file' => 'cv/Robin-Karmakar-CV.pdf',
+    'cv_file' => 'cv/Robin_CV.pdf',
     'profile_photo' => 'images/profile.jpg',
 
     /*
@@ -166,4 +167,24 @@ return [
             'download' => null,
         ],
     ],
+    /*
+     | Education. Add more entries to this list if needed.
+     | Only include information that is accurate.
+     */
+    'education' => [
+        [
+            'degree' => 'B.Sc. in Computer Science & Engineering',
+            'institution' => 'Premier University, Chattogram',
+            'period' => '2022 – 2026',
+        ],
+        [
+            'degree' => 'Higher Secondary Certificate (HSC)',
+            'institution' => 'Islamia Degree College, Chattogram',
+            'period' => '2019 – 2021',
+        ],
+    ],
+    /*
+     | Contact form. The recipient comes from .env so it never appears in the page source.
+     */
+    'contact_recipient' => env('CONTACT_RECIPIENT_EMAIL'),
 ];

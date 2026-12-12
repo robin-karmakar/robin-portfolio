@@ -15,7 +15,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
         rel="stylesheet">
-
+    {{-- Marks that JavaScript is available, so the reveal animation can safely hide sections --}}
+    <script>document.documentElement.classList.add('js');</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 

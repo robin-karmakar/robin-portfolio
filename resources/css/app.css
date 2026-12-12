@@ -39,6 +39,12 @@
     h1, h2, h3, h4 {
         @apply font-heading;
     }
+        /* Visible keyboard focus on every link and button */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--color-gold-light);
+            outline-offset: 3px;
+        }
 
     @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -126,5 +132,20 @@
     /* গোল আইকন বাটন (সোশ্যাল, back-to-top) */
     .icon-circle {
         @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 text-gold-light transition hover:border-gold hover:bg-gold/10;
+    }
+}
+/* ---------- Scroll reveal ---------- */
+/* Sections below the hero fade up when they enter the screen.
+   Only active when the visitor has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .js main>section:not(#home)>.container-page {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js main>section:not(#home)>.container-page.is-visible {
+        opacity: 1;
+        transform: none;
     }
 }

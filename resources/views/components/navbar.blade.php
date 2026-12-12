@@ -1,14 +1,14 @@
 @php
-    $links = [
-        'Home' => '#home',
-        'About' => '#about',
-        'Skills' => '#skills',
-        'Projects' => '#projects',
-        'Education' => '#education',
-        'Contact' => '#contact',
-    ];
-    $cvFile = config('portfolio.cv_file');
-    $hasCv = file_exists(public_path($cvFile));
+$links = [
+    'Home' => '#home',
+    'About' => '#about',
+    'Skills' => '#skills',
+    'Projects' => '#projects',
+    'Education' => '#education',
+    'Contact' => '#contact',
+];
+$cvFile = config('portfolio.cv_file');
+$hasCv = file_exists(public_path($cvFile));
 @endphp
 
 <header class="sticky top-0 z-50 border-b border-gold/15 bg-base/85 backdrop-blur">
@@ -27,9 +27,10 @@
         </ul>
 
         <div class="flex items-center gap-3">
-            {{-- CV button: only when the PDF exists --}}
+            {{-- CV button: only when the PDF exists. Opens the PDF in a new tab. --}}
             @if ($hasCv)
-                <a href="{{ asset($cvFile) }}" download class="btn-outline hidden px-5! py-2! md:inline-flex">
+                <a href="{{ asset($cvFile) }}" target="_blank" rel="noopener noreferrer"
+                    class="btn-outline hidden px-5! py-2! md:inline-flex">
                     <x-icon name="download" class="h-4 w-4" /> Download CV
                 </a>
             @endif
@@ -48,11 +49,11 @@
     <div id="mobile-menu" class="hidden border-t border-gold/15 bg-base md:hidden">
         <ul class="container-page flex flex-col items-start py-3">
             @foreach ($links as $label => $href)
-                <li class="py-2"><a href="{{ $href }}" data-nav-link class="nav-link text-base">{{ $label }}</a></li>
+                <li class="py-2"><a href="{{ $href }}" data-nav-link class="nav-link text-[1rem]">{{ $label }}</a></li>
             @endforeach
             @if ($hasCv)
                 <li class="w-full py-3">
-                    <a href="{{ asset($cvFile) }}" download class="btn-outline w-full">
+                    <a href="{{ asset($cvFile) }}" target="_blank" rel="noopener noreferrer" class="btn-outline w-full">
                         <x-icon name="download" class="h-4 w-4" /> Download CV
                     </a>
                 </li>

@@ -1,66 +1,207 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Robin Karmakar | Developer Portfolio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A responsive, dark-themed personal portfolio website for **Robin Karmakar**, a Full Stack Developer working with Flutter and Laravel. Built with Laravel 12, Blade, Tailwind CSS and vanilla JavaScript.
 
-## About Laravel
+> Live demo: _not deployed yet_
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Single-page layout: Hero, About, Technical Skills, Featured Projects, Education and Contact
+- Premium dark design with gold accents (Playfair Display headings, Inter body text)
+- Fully responsive for mobile, tablet and desktop
+- Mobile navigation menu with scroll-spy highlighting of the active section
+- Smooth scrolling and subtle scroll-reveal animations (respects "reduce motion")
+- Contact form with Laravel server-side validation, CSRF protection, honeypot spam trap and rate limiting
+- Messages are sent by email only. Nothing is stored in a database
+- Form submits without a page reload (falls back to a normal submit if JavaScript is off)
+- Download CV button that appears only when the PDF exists
+- Social links and optional sections that appear only when real data is provided
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+- PHP 8.2+
+- Laravel 12
+- Blade templates
+- Tailwind CSS v4 (via Vite)
+- Vanilla JavaScript
+- No database required for the site itself
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Projects Featured
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Project | Type | Technologies | Status |
+|---|---|---|---|
+| Dokandar | Shop management & POS app | Flutter, Dart, Firebase | Completed |
+| MUSICO | Online & local music player | Flutter, Dart | Completed |
+| VÉNORA | Fashion e-commerce website | Laravel, PHP, MySQL, Blade, Tailwind CSS | Under development |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Getting Started
 
-## Laravel Sponsors
+### Requirements
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- PHP 8.2 or higher
+- Composer
+- Node.js 18 or higher and npm
 
-### Premium Partners
+### Installation
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+git clone https://github.com/robin-karmakar/robin-portfolio.git
+cd robin-portfolio
 
-## Contributing
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Create your environment file, using the command for your terminal:
 
-## Code of Conduct
+```bash
+# macOS / Linux / Git Bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
 
-## Security Vulnerabilities
+```bat
+:: Windows Command Prompt
+copy .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Then generate the application key:
 
-## License
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Run in development
+
+Use two terminals:
+
+```bash
+# Terminal 1: Laravel server
+php artisan serve
+
+# Terminal 2: Vite (compiles Tailwind CSS and JavaScript)
+npm run dev
+```
+
+Open http://127.0.0.1:8000
+
+### Build for production
+
+```bash
+npm run build
+```
+
+## Configuration
+
+### Portfolio content
+
+Almost all content is edited in one file: `config/portfolio.php`.
+
+- Name, title, intro text and availability badge
+- Social links (GitHub, LinkedIn, email, phone). Set a value to `null` to hide it
+- About text, skills, education and featured projects
+- Project links: `github`, `demo` and `download`. Set to `null` to hide that button
+
+After changing config or views, clear the caches:
+
+```bash
+php artisan config:clear
+php artisan view:clear
+```
+
+### Assets
+
+Place these files inside the `public/` folder. Each one is optional, and the site falls back gracefully when a file is missing.
+
+| Asset | Path | If missing |
+|---|---|---|
+| Profile photo | `public/images/profile.jpg` | An "RK." monogram is shown in the hexagon frame |
+| CV (PDF) | `public/cv/Robin_CV.pdf` | The Download CV buttons are hidden |
+| Dokandar screenshots | `public/images/projects/dokandar-1.*` and `dokandar-2.*` | A "Screenshot coming soon" placeholder is shown |
+| MUSICO screenshots | `public/images/projects/musico-1.*` and `musico-2.*` | A "Screenshot coming soon" placeholder is shown |
+| VÉNORA screenshot | `public/images/projects/venora.*` | A "Screenshot coming soon" placeholder is shown |
+
+Supported screenshot formats: `.png`, `.jpg`, `.jpeg` and `.webp` (replace `*` with your extension). The profile photo and CV paths are set by `profile_photo` and `cv_file` in `config/portfolio.php`.
+
+### Contact form email
+
+The contact form sends an email through Laravel Mail. The current configuration uses **Gmail SMTP**. Set the values in your `.env` file (never commit this file):
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-gmail-address@gmail.com
+MAIL_PASSWORD=your-16-character-app-password
+MAIL_FROM_ADDRESS="your-gmail-address@gmail.com"
+MAIL_FROM_NAME="${APP_NAME}"
+
+CONTACT_RECIPIENT_EMAIL=your-gmail-address@gmail.com
+```
+
+Gmail setup notes:
+
+- Turn on 2-Step Verification for the Google account, then create an **App Password**. Your normal Gmail password will not work.
+- Paste the 16-character App Password without spaces.
+- `MAIL_FROM_ADDRESS` should be the same Gmail address, otherwise Gmail may reject the message.
+- Some free hosting providers block SMTP ports. If emails fail after deployment, use an HTTP-based email service instead.
+
+Optional: Mailtrap for development
+
+[Mailtrap Email Testing](https://mailtrap.io) is a good way to test the form without sending real emails. Its sandbox inbox catches messages but does not deliver them to a real mailbox. To use it, only change the `.env` values (no code changes are needed):
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your-mailtrap-username
+MAIL_PASSWORD=your-mailtrap-password
+```
+
+General notes:
+
+- If `MAIL_MAILER` is `log` or the recipient is empty, the form shows an error instead of pretending the message was sent.
+- If sending fails, the visitor sees an error and the details are written to `storage/logs/laravel.log`.
+- After editing `.env`, run `php artisan config:clear` and restart `php artisan serve`.
+
+## Project Structure
+
+```
+app/
+  Http/
+    Controllers/ContactController.php   Handles the contact form
+    Requests/ContactRequest.php         Validation rules
+  Mail/ContactMessageMail.php           The email sent to the owner
+config/
+  portfolio.php                         All portfolio content
+resources/
+  css/app.css                           Design tokens and shared styles
+  js/                                   navbar.js, contact.js, reveal.js
+  views/
+    layouts/app.blade.php               Base layout
+    home.blade.php                      Assembles the page sections
+    emails/contact.blade.php            Email template
+    components/                         navbar, footer, icon, cards
+      sections/                         hero, about, skills, projects, education, contact
+routes/web.php                          Home page and contact form routes
+```
+
+## Security Notes
+
+- `.env` is listed in `.gitignore` and must never be committed
+- `.env.example` contains variable names only, with no real credentials
+- Never share your Gmail App Password or Mailtrap credentials. If one is exposed, revoke it and create a new one
+- Contact form input is validated on the server and escaped in the email
+- The form is rate limited (5 submissions per 10 minutes per visitor)
+
+## Author
+
+**Robin Karmakar**
+Full Stack Developer (Flutter and Laravel)
+
+- GitHub: [robin-karmakar](https://github.com/robin-karmakar)
+- LinkedIn: [robin-karmakar01](https://www.linkedin.com/in/robin-karmakar01)

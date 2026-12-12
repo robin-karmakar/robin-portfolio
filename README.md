@@ -2,8 +2,6 @@
 
 A responsive, dark-themed personal portfolio website for **Robin Karmakar**, a Full Stack Developer working with Flutter and Laravel. Built with Laravel 12, Blade, Tailwind CSS and vanilla JavaScript.
 
-> Live demo: _not deployed yet_
-
 ## Features
 
 - Single-page layout: Hero, About, Technical Skills, Featured Projects, Education and Contact
@@ -115,15 +113,15 @@ php artisan view:clear
 
 ### Assets
 
-Place these files inside the `public/` folder. Each one is optional, and the site falls back gracefully when a file is missing.
+These files live inside the `public/` folder. The site falls back gracefully if one of them is missing, for example when someone clones the repository without the images.
 
-| Asset | Path | If missing |
-|---|---|---|
-| Profile photo | `public/images/profile.jpg` | An "RK." monogram is shown in the hexagon frame |
-| CV (PDF) | `public/cv/Robin_CV.pdf` | The Download CV buttons are hidden |
-| Dokandar screenshots | `public/images/projects/dokandar-1.*` and `dokandar-2.*` | A "Screenshot coming soon" placeholder is shown |
-| MUSICO screenshots | `public/images/projects/musico-1.*` and `musico-2.*` | A "Screenshot coming soon" placeholder is shown |
-| VÉNORA screenshot | `public/images/projects/venora.*` | A "Screenshot coming soon" placeholder is shown |
+| Asset | Path | Status | If missing |
+|---|---|---|---|
+| Profile photo | `public/images/profile.jpg` | Included | An "RK." monogram is shown in the hexagon frame |
+| CV (PDF) | `public/cv/Robin_CV.pdf` | Included | The Download CV buttons are hidden |
+| Dokandar screenshots | `public/images/projects/dokandar-1.*` and `dokandar-2.*` | Included | A "Screenshot coming soon" placeholder is shown |
+| MUSICO screenshots | `public/images/projects/musico-1.*` and `musico-2.*` | Included | A "Screenshot coming soon" placeholder is shown |
+| VÉNORA screenshot | `public/images/projects/venora.*` | Included | A "Screenshot coming soon" placeholder is shown |
 
 Supported screenshot formats: `.png`, `.jpg`, `.jpeg` and `.webp` (replace `*` with your extension). The profile photo and CV paths are set by `profile_photo` and `cv_file` in `config/portfolio.php`.
 
